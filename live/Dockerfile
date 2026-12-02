@@ -1,4 +1,4 @@
-FROM nginx:1.21.5-alpine as build
+FROM nginx:1.30.8-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3 as build
 
 RUN apk update && \
     apk add --no-cache \ 
@@ -10,7 +10,7 @@ RUN mkdir /wordle && cd /wordle && wget -nv -m https://www.powerlanguage.co.uk/w
 RUN cp -R /wordle/www.powerlanguage.co.uk/wordle/. /usr/share/nginx/html/
 COPY conf/nginx-site.conf /etc/nginx/conf.d/default.conf
 
-FROM nginx:1.21.5-alpine
+FROM nginx:1.30.8-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
 
 COPY --from=build /usr/share/nginx/html/ /usr/share/nginx/html/
 COPY --from=build /etc/nginx/conf.d/default.conf /etc/nginx/conf.d/default.conf
